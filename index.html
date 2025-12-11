@@ -1,0 +1,331 @@
+<!doctype html>
+    <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <meta name="generator" content="Hostinger Horizons" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Fortiline - Soluciones integrales en cámaras de vigilancia, tecnología de seguridad, redes para hogares y empresas. Confianza, innovación y profesionalismo." />
+        <title>Fortiline — Soluciones en Tecnología para un mundo conectado.
+
+        </title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+        <script type="module" crossorigin src="/assets/index-1b49a111.js"></script>
+        <link rel="stylesheet" href="/assets/index-fb9fd5b2.css">
+        <script type="module">
+window.onerror = (message, source, lineno, colno, errorObj) => {
+	const errorDetails = errorObj ? JSON.stringify({
+		name: errorObj.name,
+		message: errorObj.message,
+		stack: errorObj.stack,
+		source,
+		lineno,
+		colno,
+	}) : null;
+
+	window.parent.postMessage({
+		type: 'horizons-runtime-error',
+		message,
+		error: errorDetails
+	}, '*');
+};
+</script>
+        <script type="module">
+const observer = new MutationObserver((mutations) => {
+	for (const mutation of mutations) {
+		for (const addedNode of mutation.addedNodes) {
+			if (
+				addedNode.nodeType === Node.ELEMENT_NODE &&
+				(
+					addedNode.tagName?.toLowerCase() === 'vite-error-overlay' ||
+					addedNode.classList?.contains('backdrop')
+				)
+			) {
+				handleViteOverlay(addedNode);
+			}
+		}
+	}
+});
+
+observer.observe(document.documentElement, {
+	childList: true,
+	subtree: true
+});
+
+function handleViteOverlay(node) {
+	if (!node.shadowRoot) {
+		return;
+	}
+
+	const backdrop = node.shadowRoot.querySelector('.backdrop');
+
+	if (backdrop) {
+		const overlayHtml = backdrop.outerHTML;
+		const parser = new DOMParser();
+		const doc = parser.parseFromString(overlayHtml, 'text/html');
+		const messageBodyElement = doc.querySelector('.message-body');
+		const fileElement = doc.querySelector('.file');
+		const messageText = messageBodyElement ? messageBodyElement.textContent.trim() : '';
+		const fileText = fileElement ? fileElement.textContent.trim() : '';
+		const error = messageText + (fileText ? ' File:' + fileText : '');
+
+		window.parent.postMessage({
+			type: 'horizons-vite-error',
+			error,
+		}, '*');
+	}
+}
+</script>
+        <script type="module">
+const originalConsoleError = console.error;
+console.error = function(...args) {
+	originalConsoleError.apply(console, args);
+
+	let errorString = '';
+
+	for (let i = 0; i < args.length; i++) {
+		const arg = args[i];
+		if (arg instanceof Error) {
+			errorString = arg.stack || `${arg.name}: ${arg.message}`;
+			break;
+		}
+	}
+
+	if (!errorString) {
+		errorString = args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' ');
+	}
+
+	window.parent.postMessage({
+		type: 'horizons-console-error',
+		error: errorString
+	}, '*');
+};
+</script>
+        <script type="module">
+const originalFetch = window.fetch;
+
+window.fetch = function(...args) {
+	const url = args[0] instanceof Request ? args[0].url : args[0];
+
+	// Skip WebSocket URLs
+	if (url.startsWith('ws:') || url.startsWith('wss:')) {
+		return originalFetch.apply(this, args);
+	}
+
+	return originalFetch.apply(this, args)
+		.then(async response => {
+			const contentType = response.headers.get('Content-Type') || '';
+
+			// Exclude HTML document responses
+			const isDocumentResponse =
+				contentType.includes('text/html') ||
+				contentType.includes('application/xhtml+xml');
+
+			if (!response.ok && !isDocumentResponse) {
+					const responseClone = response.clone();
+					const errorFromRes = await responseClone.text();
+					const requestUrl = response.url;
+					console.error(`Fetch error from ${requestUrl}: ${errorFromRes}`);
+			}
+
+			return response;
+		})
+		.catch(error => {
+			if (!url.match(/.html?$/i)) {
+				console.error(error);
+			}
+
+			throw error;
+		});
+};
+</script>
+      </head>
+      <body>
+        <div id="root"></div>
+        
+        <script>
+          (function () {
+            function chooseSrc(callback) {
+              const candidates = [];
+              let idx = 0;
+              function tryNext() {
+                if (idx >= candidates.length) {
+                  return callback('/2.png');
+                }
+                const probe = new Image();
+                const path = candidates[idx++];
+                probe.onload = function () { callback(path); };
+                probe.onerror = tryNext;
+                probe.src = path;
+              }
+              tryNext();
+            }
+            function replaceLogo() {
+              const selectors = [
+                'header img',
+                'footer img',
+                'nav img',
+                'img[alt*="Logo" i]',
+                'img[alt*="Fortiline" i]'
+				
+              ];
+              const found = new Set();
+              selectors.forEach(function (sel) {
+                document.querySelectorAll(sel).forEach(function (el) {
+                  if (!(el instanceof HTMLImageElement)) return;
+                  found.add(el);
+                });
+              });
+              if (found.size === 0) {
+                setTimeout(replaceLogo, 300);
+                return;
+              }
+              chooseSrc(function (src) {
+                found.forEach(function (img) {
+                  img.src = src;
+                  img.srcset = '';
+                  if (!img.alt || img.alt.trim() === '') {
+                    img.alt = 'Fortiline Logo';
+                  }
+                });
+              });
+            }
+            function equalizeTestimonials() {
+              // Encuentra el contenedor de Testimonios por su título
+              function findTestimonialsContainer() {
+                const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4'))
+                  .filter(function (el) { return /testimon/i.test(el.textContent || ''); });
+                for (var i = 0; i < headings.length; i++) {
+                  var parent = headings[i];
+                  for (var d = 0; d < 6 && parent; d++) {
+                    parent = parent.parentElement;
+                    if (!parent) break;
+                    var imgs = parent.querySelectorAll('img');
+                    if (imgs.length >= 3) return parent;
+                  }
+                }
+                return null;
+              }
+              var container = findTestimonialsContainer();
+              if (!container) {
+                // fallback por nombres visibles bajo los avatares
+                var names = ['Gustavo','Carlos','Laura'];
+                var candidates = [];
+                names.forEach(function (n) {
+                  Array.from(document.querySelectorAll('*')).forEach(function (el) {
+                    var txt = (el.textContent || '').trim();
+                    if (el.children.length === 0 && txt && txt.toLowerCase().includes(n.toLowerCase())) {
+                      var card = el.closest('article, section, div');
+                      if (card) {
+                        var img = card.querySelector('img');
+                        if (img) candidates.push(img);
+                      }
+                    }
+                  });
+                });
+                if (candidates.length < 2) {
+                  setTimeout(equalizeTestimonials, 300);
+                  return;
+                }
+                var src = candidates[0].src;
+                var imgClass = candidates[0].getAttribute('class') || '';
+                // Aseguramos que Laura también tenga imagen, aunque sea fallback
+                ['Gustavo','Carlos','Laura'].forEach(function (name) {
+                  var targetCard = null;
+                  Array.from(document.querySelectorAll('*')).forEach(function (el) {
+                    if (!targetCard) {
+                      var t = (el.textContent || '').trim().toLowerCase();
+                      if (el.children.length === 0 && t.includes(name.toLowerCase())) {
+                        targetCard = el.closest('article, section, div');
+                      }
+                    }
+                  });
+                  if (!targetCard) return;
+                  var tImg = targetCard.querySelector('img');
+                  if (!tImg) {
+                    // Intentamos encontrar un contenedor redondo típico de avatar
+                    var round = targetCard.querySelector('.rounded-full');
+                    if (!round) {
+                      // como último recurso, inserta arriba del nombre
+                      round = document.createElement('div');
+                      round.className = 'rounded-full w-20 h-20 mx-auto overflow-hidden';
+                      var nameEl = Array.from(targetCard.querySelectorAll('*')).find(function (el) {
+                        var t = (el.textContent || '').trim().toLowerCase();
+                        return el.children.length === 0 && t.includes(name.toLowerCase());
+                      });
+                      if (nameEl && nameEl.parentElement) {
+                        nameEl.parentElement.insertBefore(round, nameEl);
+                      } else {
+                        targetCard.insertBefore(round, targetCard.firstChild);
+                      }
+                    } else {
+                      // Limpia fallback de texto si existe
+                      round.innerHTML = '';
+                    }
+                    tImg = document.createElement('img');
+                    tImg.alt = 'Cliente';
+                    tImg.className = (imgClass ? imgClass : '') + ' w-full h-full object-cover rounded-full';
+                    round.appendChild(tImg);
+                  }
+                  tImg.src = src;
+                  tImg.srcset = '';
+                });
+                return;
+              }
+              var avatars = Array.from(container.querySelectorAll('img'));
+              // Tomamos la primera imagen como referencia
+              if (avatars.length < 2) {
+                setTimeout(equalizeTestimonials, 300);
+                return;
+              }
+              var ref = avatars[0].src;
+              var refClass = avatars[0].getAttribute('class') || '';
+              avatars.forEach(function (img) {
+                img.src = ref;
+                img.srcset = '';
+                if (!img.alt) img.alt = 'Cliente';
+              });
+              // Si alguna tarjeta no tiene <img> por usar fallback, la creamos
+              var cards = [];
+              Array.from(document.querySelectorAll('*')).forEach(function (el) {
+                var text = (el.textContent || '').trim().toLowerCase();
+                if (el.children.length === 0 && (text === 'gustavo' || text === 'carlos' || text === 'laura')) {
+                  var c = el.closest('article, section, div');
+                  if (c && cards.indexOf(c) === -1) cards.push(c);
+                }
+              });
+              cards.forEach(function (card) {
+                var img = card.querySelector('img');
+                if (img) return;
+                var round = card.querySelector('.rounded-full');
+                if (!round) return;
+                round.innerHTML = '';
+                var newImg = document.createElement('img');
+                newImg.alt = 'Cliente';
+                newImg.className = (refClass ? refClass : '') + ' w-full h-full object-cover rounded-full';
+                newImg.src = ref;
+                round.appendChild(newImg);
+              });
+            }
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+              replaceLogo();
+              equalizeTestimonials();
+            } else {
+              window.addEventListener('DOMContentLoaded', function () {
+                replaceLogo();
+                equalizeTestimonials();
+              });
+            }
+            const mo = new MutationObserver(function () {
+              replaceLogo();
+              equalizeTestimonials();
+            });
+            mo.observe(document.documentElement, { childList: true, subtree: true });
+          })();
+        </script>
+		
+      </body>
+    </html>
+  
